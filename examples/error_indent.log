@@ -1,0 +1,6 @@
+examples/error_indent.txt:2:1: lexical error: indent must increase by four spaces
+  print(1)
+^
+examples/error_indent.txt:2:3: syntax error: syntax error, unexpected BAD, expecting INDENT
+  print(1)
+  ^

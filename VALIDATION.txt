@@ -1,0 +1,9 @@
+Validation date: 2026-12-14
+Environment: Linux, g++ 14.2.0, Python 3.12.16, Flex 2.6.4, GNU Bison 3.8.2.
+Bison LALR states: 105. Shift/reduce conflicts: 0. Reduce/reduce conflicts: 0.
+Build flags: -std=c++17 -O2 -Wall -Wextra -pedantic.
+Full test run: PASS 54/54 (25 differential, 23 negative, 4 runtime, 2 file interface).
+One differential scenario includes 120 signed divisor pairs, 240 arithmetic results.
+Portable build from generated sources: PASS.
+Main example: Python stdout == compiled C++ stdout, exact byte comparison PASS.
+Windows and macOS execution were not tested.

@@ -1,0 +1,2021 @@
+Terminals unused in grammar
+
+    BAD
+
+
+Grammar
+
+    0 $accept: input $end
+
+    1 input: statements
+
+    2 statements: ε
+    3           | statements stmt
+    4           | statements error NEWLINE
+
+    5 stmt: simple NEWLINE
+    6     | compound
+
+    7 simple: ID '=' expr
+    8       | PRINT '(' optional_args ')'
+    9       | BREAK
+   10       | CONTINUE
+   11       | PASS
+
+   12 compound: IF expr ':' suite tail
+   13         | WHILE expr ':' suite
+   14         | FOR ID IN RANGE '(' arguments ')' ':' suite
+
+   15 tail: ε
+   16     | ELSE ':' suite
+   17     | ELIF expr ':' suite tail
+
+   18 suite: NEWLINE INDENT statements DEDENT
+
+   19 optional_args: ε
+   20              | arguments
+
+   21 arguments: expr
+   22          | arguments ',' expr
+
+   23 expr: disjunction
+
+   24 disjunction: conjunction
+   25            | disjunction OR conjunction
+
+   26 conjunction: inversion
+   27            | conjunction AND inversion
+
+   28 inversion: comparison
+   29          | NOT inversion
+
+   30 comparison: sum
+   31           | sum EQ sum
+   32           | sum NE sum
+   33           | sum '<' sum
+   34           | sum '>' sum
+   35           | sum LE sum
+   36           | sum GE sum
+
+   37 sum: product
+   38    | sum '+' product
+   39    | sum '-' product
+
+   40 product: unary
+   41        | product '*' unary
+   42        | product '/' unary
+   43        | product FLOORDIV unary
+   44        | product '%' unary
+
+   45 unary: atom
+   46      | '+' unary
+   47      | '-' unary
+
+   48 atom: INTEGER
+   49     | REAL
+   50     | STRING
+   51     | TRUE
+   52     | FALSE
+   53     | ID
+   54     | '(' expr ')'
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    '%' (37) 44
+    '(' (40) 8 14 54
+    ')' (41) 8 14 54
+    '*' (42) 41
+    '+' (43) 38 46
+    ',' (44) 22
+    '-' (45) 39 47
+    '/' (47) 42
+    ':' (58) 12 13 14 16 17
+    '<' (60) 33
+    '=' (61) 7
+    '>' (62) 34
+    error (256) 4
+    ID <text> (258) 7 14 53
+    INTEGER <text> (259) 48
+    REAL <text> (260) 49
+    STRING <text> (261) 50
+    IF (262) 12
+    ELIF (263) 17
+    ELSE (264) 16
+    WHILE (265) 13
+    FOR (266) 14
+    IN (267) 14
+    RANGE (268) 14
+    PRINT (269) 8
+    TRUE (270) 51
+    FALSE (271) 52
+    AND (272) 27
+    OR (273) 25
+    NOT (274) 29
+    BREAK (275) 9
+    CONTINUE (276) 10
+    PASS (277) 11
+    NEWLINE (278) 4 5 18
+    INDENT (279) 18
+    DEDENT (280) 18
+    EQ (281) 31
+    NE (282) 32
+    LE (283) 35
+    GE (284) 36
+    FLOORDIV (285) 43
+    BAD (286)
+
+
+Nonterminals, with rules where they appear
+
+    $accept (44)
+        on left: 0
+    input (45)
+        on left: 1
+        on right: 0
+    statements <block> (46)
+        on left: 2 3 4
+        on right: 1 3 4 18
+    stmt <stmt> (47)
+        on left: 5 6
+        on right: 3
+    simple <stmt> (48)
+        on left: 7 8 9 10 11
+        on right: 5
+    compound <stmt> (49)
+        on left: 12 13 14
+        on right: 6
+    tail <block> (50)
+        on left: 15 16 17
+        on right: 12 17
+    suite <block> (51)
+        on left: 18
+        on right: 12 13 14 16 17
+    optional_args <exprs> (52)
+        on left: 19 20
+        on right: 8
+    arguments <exprs> (53)
+        on left: 21 22
+        on right: 14 20 22
+    expr <expr> (54)
+        on left: 23
+        on right: 7 12 13 17 21 22 54
+    disjunction <expr> (55)
+        on left: 24 25
+        on right: 23 25
+    conjunction <expr> (56)
+        on left: 26 27
+        on right: 24 25 27
+    inversion <expr> (57)
+        on left: 28 29
+        on right: 26 27 29
+    comparison <expr> (58)
+        on left: 30 31 32 33 34 35 36
+        on right: 28
+    sum <expr> (59)
+        on left: 37 38 39
+        on right: 30 31 32 33 34 35 36 38 39
+    product <expr> (60)
+        on left: 40 41 42 43 44
+        on right: 37 38 39 41 42 43 44
+    unary <expr> (61)
+        on left: 45 46 47
+        on right: 40 41 42 43 44 46 47
+    atom <expr> (62)
+        on left: 48 49 50 51 52 53 54
+        on right: 45
+
+
+State 0
+
+    0 $accept: • input $end
+    1 input: • statements
+    2 statements: ε •
+    3           | • statements stmt
+    4           | • statements error NEWLINE
+
+    $default  reduce using rule 2 (statements)
+
+    input       go to state 1
+    statements  go to state 2
+
+
+State 1
+
+    0 $accept: input • $end
+
+    $end  shift, and go to state 3
+
+
+State 2
+
+    1 input: statements •  [$end]
+    3 statements: statements • stmt
+    4           | statements • error NEWLINE
+    5 stmt: • simple NEWLINE
+    6     | • compound
+    7 simple: • ID '=' expr
+    8       | • PRINT '(' optional_args ')'
+    9       | • BREAK
+   10       | • CONTINUE
+   11       | • PASS
+   12 compound: • IF expr ':' suite tail
+   13         | • WHILE expr ':' suite
+   14         | • FOR ID IN RANGE '(' arguments ')' ':' suite
+
+    error     shift, and go to state 4
+    ID        shift, and go to state 5
+    IF        shift, and go to state 6
+    WHILE     shift, and go to state 7
+    FOR       shift, and go to state 8
+    PRINT     shift, and go to state 9
+    BREAK     shift, and go to state 10
+    CONTINUE  shift, and go to state 11
+    PASS      shift, and go to state 12
+
+    $end  reduce using rule 1 (input)
+
+    stmt      go to state 13
+    simple    go to state 14
+    compound  go to state 15
+
+
+State 3
+
+    0 $accept: input $end •
+
+    $default  accept
+
+
+State 4
+
+    4 statements: statements error • NEWLINE
+
+    NEWLINE  shift, and go to state 16
+
+
+State 5
+
+    7 simple: ID • '=' expr
+
+    '='  shift, and go to state 17
+
+
+State 6
+
+   12 compound: IF • expr ':' suite tail
+   23 expr: • disjunction
+   24 disjunction: • conjunction
+   25            | • disjunction OR conjunction
+   26 conjunction: • inversion
+   27            | • conjunction AND inversion
+   28 inversion: • comparison
+   29          | • NOT inversion
+   30 comparison: • sum
+   31           | • sum EQ sum
+   32           | • sum NE sum
+   33           | • sum '<' sum
+   34           | • sum '>' sum
+   35           | • sum LE sum
+   36           | • sum GE sum
+   37 sum: • product
+   38    | • sum '+' product
+   39    | • sum '-' product
+   40 product: • unary
+   41        | • product '*' unary
+   42        | • product '/' unary
+   43        | • product FLOORDIV unary
+   44        | • product '%' unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    NOT      shift, and go to state 24
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    expr         go to state 28
+    disjunction  go to state 29
+    conjunction  go to state 30
+    inversion    go to state 31
+    comparison   go to state 32
+    sum          go to state 33
+    product      go to state 34
+    unary        go to state 35
+    atom         go to state 36
+
+
+State 7
+
+   13 compound: WHILE • expr ':' suite
+   23 expr: • disjunction
+   24 disjunction: • conjunction
+   25            | • disjunction OR conjunction
+   26 conjunction: • inversion
+   27            | • conjunction AND inversion
+   28 inversion: • comparison
+   29          | • NOT inversion
+   30 comparison: • sum
+   31           | • sum EQ sum
+   32           | • sum NE sum
+   33           | • sum '<' sum
+   34           | • sum '>' sum
+   35           | • sum LE sum
+   36           | • sum GE sum
+   37 sum: • product
+   38    | • sum '+' product
+   39    | • sum '-' product
+   40 product: • unary
+   41        | • product '*' unary
+   42        | • product '/' unary
+   43        | • product FLOORDIV unary
+   44        | • product '%' unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    NOT      shift, and go to state 24
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    expr         go to state 37
+    disjunction  go to state 29
+    conjunction  go to state 30
+    inversion    go to state 31
+    comparison   go to state 32
+    sum          go to state 33
+    product      go to state 34
+    unary        go to state 35
+    atom         go to state 36
+
+
+State 8
+
+   14 compound: FOR • ID IN RANGE '(' arguments ')' ':' suite
+
+    ID  shift, and go to state 38
+
+
+State 9
+
+    8 simple: PRINT • '(' optional_args ')'
+
+    '('  shift, and go to state 39
+
+
+State 10
+
+    9 simple: BREAK •
+
+    $default  reduce using rule 9 (simple)
+
+
+State 11
+
+   10 simple: CONTINUE •
+
+    $default  reduce using rule 10 (simple)
+
+
+State 12
+
+   11 simple: PASS •
+
+    $default  reduce using rule 11 (simple)
+
+
+State 13
+
+    3 statements: statements stmt •
+
+    $default  reduce using rule 3 (statements)
+
+
+State 14
+
+    5 stmt: simple • NEWLINE
+
+    NEWLINE  shift, and go to state 40
+
+
+State 15
+
+    6 stmt: compound •
+
+    $default  reduce using rule 6 (stmt)
+
+
+State 16
+
+    4 statements: statements error NEWLINE •
+
+    $default  reduce using rule 4 (statements)
+
+
+State 17
+
+    7 simple: ID '=' • expr
+   23 expr: • disjunction
+   24 disjunction: • conjunction
+   25            | • disjunction OR conjunction
+   26 conjunction: • inversion
+   27            | • conjunction AND inversion
+   28 inversion: • comparison
+   29          | • NOT inversion
+   30 comparison: • sum
+   31           | • sum EQ sum
+   32           | • sum NE sum
+   33           | • sum '<' sum
+   34           | • sum '>' sum
+   35           | • sum LE sum
+   36           | • sum GE sum
+   37 sum: • product
+   38    | • sum '+' product
+   39    | • sum '-' product
+   40 product: • unary
+   41        | • product '*' unary
+   42        | • product '/' unary
+   43        | • product FLOORDIV unary
+   44        | • product '%' unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    NOT      shift, and go to state 24
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    expr         go to state 41
+    disjunction  go to state 29
+    conjunction  go to state 30
+    inversion    go to state 31
+    comparison   go to state 32
+    sum          go to state 33
+    product      go to state 34
+    unary        go to state 35
+    atom         go to state 36
+
+
+State 18
+
+   53 atom: ID •
+
+    $default  reduce using rule 53 (atom)
+
+
+State 19
+
+   48 atom: INTEGER •
+
+    $default  reduce using rule 48 (atom)
+
+
+State 20
+
+   49 atom: REAL •
+
+    $default  reduce using rule 49 (atom)
+
+
+State 21
+
+   50 atom: STRING •
+
+    $default  reduce using rule 50 (atom)
+
+
+State 22
+
+   51 atom: TRUE •
+
+    $default  reduce using rule 51 (atom)
+
+
+State 23
+
+   52 atom: FALSE •
+
+    $default  reduce using rule 52 (atom)
+
+
+State 24
+
+   28 inversion: • comparison
+   29          | • NOT inversion
+   29          | NOT • inversion
+   30 comparison: • sum
+   31           | • sum EQ sum
+   32           | • sum NE sum
+   33           | • sum '<' sum
+   34           | • sum '>' sum
+   35           | • sum LE sum
+   36           | • sum GE sum
+   37 sum: • product
+   38    | • sum '+' product
+   39    | • sum '-' product
+   40 product: • unary
+   41        | • product '*' unary
+   42        | • product '/' unary
+   43        | • product FLOORDIV unary
+   44        | • product '%' unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    NOT      shift, and go to state 24
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    inversion   go to state 42
+    comparison  go to state 32
+    sum         go to state 33
+    product     go to state 34
+    unary       go to state 35
+    atom        go to state 36
+
+
+State 25
+
+   23 expr: • disjunction
+   24 disjunction: • conjunction
+   25            | • disjunction OR conjunction
+   26 conjunction: • inversion
+   27            | • conjunction AND inversion
+   28 inversion: • comparison
+   29          | • NOT inversion
+   30 comparison: • sum
+   31           | • sum EQ sum
+   32           | • sum NE sum
+   33           | • sum '<' sum
+   34           | • sum '>' sum
+   35           | • sum LE sum
+   36           | • sum GE sum
+   37 sum: • product
+   38    | • sum '+' product
+   39    | • sum '-' product
+   40 product: • unary
+   41        | • product '*' unary
+   42        | • product '/' unary
+   43        | • product FLOORDIV unary
+   44        | • product '%' unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+   54     | '(' • expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    NOT      shift, and go to state 24
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    expr         go to state 43
+    disjunction  go to state 29
+    conjunction  go to state 30
+    inversion    go to state 31
+    comparison   go to state 32
+    sum          go to state 33
+    product      go to state 34
+    unary        go to state 35
+    atom         go to state 36
+
+
+State 26
+
+   45 unary: • atom
+   46      | • '+' unary
+   46      | '+' • unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    unary  go to state 44
+    atom   go to state 36
+
+
+State 27
+
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   47      | '-' • unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    unary  go to state 45
+    atom   go to state 36
+
+
+State 28
+
+   12 compound: IF expr • ':' suite tail
+
+    ':'  shift, and go to state 46
+
+
+State 29
+
+   23 expr: disjunction •  [NEWLINE, ')', ':', ',']
+   25 disjunction: disjunction • OR conjunction
+
+    OR  shift, and go to state 47
+
+    $default  reduce using rule 23 (expr)
+
+
+State 30
+
+   24 disjunction: conjunction •  [OR, NEWLINE, ')', ':', ',']
+   27 conjunction: conjunction • AND inversion
+
+    AND  shift, and go to state 48
+
+    $default  reduce using rule 24 (disjunction)
+
+
+State 31
+
+   26 conjunction: inversion •
+
+    $default  reduce using rule 26 (conjunction)
+
+
+State 32
+
+   28 inversion: comparison •
+
+    $default  reduce using rule 28 (inversion)
+
+
+State 33
+
+   30 comparison: sum •  [AND, OR, NEWLINE, ')', ':', ',']
+   31           | sum • EQ sum
+   32           | sum • NE sum
+   33           | sum • '<' sum
+   34           | sum • '>' sum
+   35           | sum • LE sum
+   36           | sum • GE sum
+   38 sum: sum • '+' product
+   39    | sum • '-' product
+
+    EQ   shift, and go to state 49
+    NE   shift, and go to state 50
+    LE   shift, and go to state 51
+    GE   shift, and go to state 52
+    '<'  shift, and go to state 53
+    '>'  shift, and go to state 54
+    '+'  shift, and go to state 55
+    '-'  shift, and go to state 56
+
+    $default  reduce using rule 30 (comparison)
+
+
+State 34
+
+   37 sum: product •  [AND, OR, NEWLINE, EQ, NE, LE, GE, ')', ':', ',', '<', '>', '+', '-']
+   41 product: product • '*' unary
+   42        | product • '/' unary
+   43        | product • FLOORDIV unary
+   44        | product • '%' unary
+
+    FLOORDIV  shift, and go to state 57
+    '*'       shift, and go to state 58
+    '/'       shift, and go to state 59
+    '%'       shift, and go to state 60
+
+    $default  reduce using rule 37 (sum)
+
+
+State 35
+
+   40 product: unary •
+
+    $default  reduce using rule 40 (product)
+
+
+State 36
+
+   45 unary: atom •
+
+    $default  reduce using rule 45 (unary)
+
+
+State 37
+
+   13 compound: WHILE expr • ':' suite
+
+    ':'  shift, and go to state 61
+
+
+State 38
+
+   14 compound: FOR ID • IN RANGE '(' arguments ')' ':' suite
+
+    IN  shift, and go to state 62
+
+
+State 39
+
+    8 simple: PRINT '(' • optional_args ')'
+   19 optional_args: ε •  [')']
+   20              | • arguments
+   21 arguments: • expr
+   22          | • arguments ',' expr
+   23 expr: • disjunction
+   24 disjunction: • conjunction
+   25            | • disjunction OR conjunction
+   26 conjunction: • inversion
+   27            | • conjunction AND inversion
+   28 inversion: • comparison
+   29          | • NOT inversion
+   30 comparison: • sum
+   31           | • sum EQ sum
+   32           | • sum NE sum
+   33           | • sum '<' sum
+   34           | • sum '>' sum
+   35           | • sum LE sum
+   36           | • sum GE sum
+   37 sum: • product
+   38    | • sum '+' product
+   39    | • sum '-' product
+   40 product: • unary
+   41        | • product '*' unary
+   42        | • product '/' unary
+   43        | • product FLOORDIV unary
+   44        | • product '%' unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    NOT      shift, and go to state 24
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    $default  reduce using rule 19 (optional_args)
+
+    optional_args  go to state 63
+    arguments      go to state 64
+    expr           go to state 65
+    disjunction    go to state 29
+    conjunction    go to state 30
+    inversion      go to state 31
+    comparison     go to state 32
+    sum            go to state 33
+    product        go to state 34
+    unary          go to state 35
+    atom           go to state 36
+
+
+State 40
+
+    5 stmt: simple NEWLINE •
+
+    $default  reduce using rule 5 (stmt)
+
+
+State 41
+
+    7 simple: ID '=' expr •
+
+    $default  reduce using rule 7 (simple)
+
+
+State 42
+
+   29 inversion: NOT inversion •
+
+    $default  reduce using rule 29 (inversion)
+
+
+State 43
+
+   54 atom: '(' expr • ')'
+
+    ')'  shift, and go to state 66
+
+
+State 44
+
+   46 unary: '+' unary •
+
+    $default  reduce using rule 46 (unary)
+
+
+State 45
+
+   47 unary: '-' unary •
+
+    $default  reduce using rule 47 (unary)
+
+
+State 46
+
+   12 compound: IF expr ':' • suite tail
+   18 suite: • NEWLINE INDENT statements DEDENT
+
+    NEWLINE  shift, and go to state 67
+
+    suite  go to state 68
+
+
+State 47
+
+   25 disjunction: disjunction OR • conjunction
+   26 conjunction: • inversion
+   27            | • conjunction AND inversion
+   28 inversion: • comparison
+   29          | • NOT inversion
+   30 comparison: • sum
+   31           | • sum EQ sum
+   32           | • sum NE sum
+   33           | • sum '<' sum
+   34           | • sum '>' sum
+   35           | • sum LE sum
+   36           | • sum GE sum
+   37 sum: • product
+   38    | • sum '+' product
+   39    | • sum '-' product
+   40 product: • unary
+   41        | • product '*' unary
+   42        | • product '/' unary
+   43        | • product FLOORDIV unary
+   44        | • product '%' unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    NOT      shift, and go to state 24
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    conjunction  go to state 69
+    inversion    go to state 31
+    comparison   go to state 32
+    sum          go to state 33
+    product      go to state 34
+    unary        go to state 35
+    atom         go to state 36
+
+
+State 48
+
+   27 conjunction: conjunction AND • inversion
+   28 inversion: • comparison
+   29          | • NOT inversion
+   30 comparison: • sum
+   31           | • sum EQ sum
+   32           | • sum NE sum
+   33           | • sum '<' sum
+   34           | • sum '>' sum
+   35           | • sum LE sum
+   36           | • sum GE sum
+   37 sum: • product
+   38    | • sum '+' product
+   39    | • sum '-' product
+   40 product: • unary
+   41        | • product '*' unary
+   42        | • product '/' unary
+   43        | • product FLOORDIV unary
+   44        | • product '%' unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    NOT      shift, and go to state 24
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    inversion   go to state 70
+    comparison  go to state 32
+    sum         go to state 33
+    product     go to state 34
+    unary       go to state 35
+    atom        go to state 36
+
+
+State 49
+
+   31 comparison: sum EQ • sum
+   37 sum: • product
+   38    | • sum '+' product
+   39    | • sum '-' product
+   40 product: • unary
+   41        | • product '*' unary
+   42        | • product '/' unary
+   43        | • product FLOORDIV unary
+   44        | • product '%' unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    sum      go to state 71
+    product  go to state 34
+    unary    go to state 35
+    atom     go to state 36
+
+
+State 50
+
+   32 comparison: sum NE • sum
+   37 sum: • product
+   38    | • sum '+' product
+   39    | • sum '-' product
+   40 product: • unary
+   41        | • product '*' unary
+   42        | • product '/' unary
+   43        | • product FLOORDIV unary
+   44        | • product '%' unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    sum      go to state 72
+    product  go to state 34
+    unary    go to state 35
+    atom     go to state 36
+
+
+State 51
+
+   35 comparison: sum LE • sum
+   37 sum: • product
+   38    | • sum '+' product
+   39    | • sum '-' product
+   40 product: • unary
+   41        | • product '*' unary
+   42        | • product '/' unary
+   43        | • product FLOORDIV unary
+   44        | • product '%' unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    sum      go to state 73
+    product  go to state 34
+    unary    go to state 35
+    atom     go to state 36
+
+
+State 52
+
+   36 comparison: sum GE • sum
+   37 sum: • product
+   38    | • sum '+' product
+   39    | • sum '-' product
+   40 product: • unary
+   41        | • product '*' unary
+   42        | • product '/' unary
+   43        | • product FLOORDIV unary
+   44        | • product '%' unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    sum      go to state 74
+    product  go to state 34
+    unary    go to state 35
+    atom     go to state 36
+
+
+State 53
+
+   33 comparison: sum '<' • sum
+   37 sum: • product
+   38    | • sum '+' product
+   39    | • sum '-' product
+   40 product: • unary
+   41        | • product '*' unary
+   42        | • product '/' unary
+   43        | • product FLOORDIV unary
+   44        | • product '%' unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    sum      go to state 75
+    product  go to state 34
+    unary    go to state 35
+    atom     go to state 36
+
+
+State 54
+
+   34 comparison: sum '>' • sum
+   37 sum: • product
+   38    | • sum '+' product
+   39    | • sum '-' product
+   40 product: • unary
+   41        | • product '*' unary
+   42        | • product '/' unary
+   43        | • product FLOORDIV unary
+   44        | • product '%' unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    sum      go to state 76
+    product  go to state 34
+    unary    go to state 35
+    atom     go to state 36
+
+
+State 55
+
+   38 sum: sum '+' • product
+   40 product: • unary
+   41        | • product '*' unary
+   42        | • product '/' unary
+   43        | • product FLOORDIV unary
+   44        | • product '%' unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    product  go to state 77
+    unary    go to state 35
+    atom     go to state 36
+
+
+State 56
+
+   39 sum: sum '-' • product
+   40 product: • unary
+   41        | • product '*' unary
+   42        | • product '/' unary
+   43        | • product FLOORDIV unary
+   44        | • product '%' unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    product  go to state 78
+    unary    go to state 35
+    atom     go to state 36
+
+
+State 57
+
+   43 product: product FLOORDIV • unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    unary  go to state 79
+    atom   go to state 36
+
+
+State 58
+
+   41 product: product '*' • unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    unary  go to state 80
+    atom   go to state 36
+
+
+State 59
+
+   42 product: product '/' • unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    unary  go to state 81
+    atom   go to state 36
+
+
+State 60
+
+   44 product: product '%' • unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    unary  go to state 82
+    atom   go to state 36
+
+
+State 61
+
+   13 compound: WHILE expr ':' • suite
+   18 suite: • NEWLINE INDENT statements DEDENT
+
+    NEWLINE  shift, and go to state 67
+
+    suite  go to state 83
+
+
+State 62
+
+   14 compound: FOR ID IN • RANGE '(' arguments ')' ':' suite
+
+    RANGE  shift, and go to state 84
+
+
+State 63
+
+    8 simple: PRINT '(' optional_args • ')'
+
+    ')'  shift, and go to state 85
+
+
+State 64
+
+   20 optional_args: arguments •  [')']
+   22 arguments: arguments • ',' expr
+
+    ','  shift, and go to state 86
+
+    $default  reduce using rule 20 (optional_args)
+
+
+State 65
+
+   21 arguments: expr •
+
+    $default  reduce using rule 21 (arguments)
+
+
+State 66
+
+   54 atom: '(' expr ')' •
+
+    $default  reduce using rule 54 (atom)
+
+
+State 67
+
+   18 suite: NEWLINE • INDENT statements DEDENT
+
+    INDENT  shift, and go to state 87
+
+
+State 68
+
+   12 compound: IF expr ':' suite • tail
+   15 tail: ε •  [$end, error, ID, IF, WHILE, FOR, PRINT, BREAK, CONTINUE, PASS, DEDENT]
+   16     | • ELSE ':' suite
+   17     | • ELIF expr ':' suite tail
+
+    ELIF  shift, and go to state 88
+    ELSE  shift, and go to state 89
+
+    $default  reduce using rule 15 (tail)
+
+    tail  go to state 90
+
+
+State 69
+
+   25 disjunction: disjunction OR conjunction •  [OR, NEWLINE, ')', ':', ',']
+   27 conjunction: conjunction • AND inversion
+
+    AND  shift, and go to state 48
+
+    $default  reduce using rule 25 (disjunction)
+
+
+State 70
+
+   27 conjunction: conjunction AND inversion •
+
+    $default  reduce using rule 27 (conjunction)
+
+
+State 71
+
+   31 comparison: sum EQ sum •  [AND, OR, NEWLINE, ')', ':', ',']
+   38 sum: sum • '+' product
+   39    | sum • '-' product
+
+    '+'  shift, and go to state 55
+    '-'  shift, and go to state 56
+
+    $default  reduce using rule 31 (comparison)
+
+
+State 72
+
+   32 comparison: sum NE sum •  [AND, OR, NEWLINE, ')', ':', ',']
+   38 sum: sum • '+' product
+   39    | sum • '-' product
+
+    '+'  shift, and go to state 55
+    '-'  shift, and go to state 56
+
+    $default  reduce using rule 32 (comparison)
+
+
+State 73
+
+   35 comparison: sum LE sum •  [AND, OR, NEWLINE, ')', ':', ',']
+   38 sum: sum • '+' product
+   39    | sum • '-' product
+
+    '+'  shift, and go to state 55
+    '-'  shift, and go to state 56
+
+    $default  reduce using rule 35 (comparison)
+
+
+State 74
+
+   36 comparison: sum GE sum •  [AND, OR, NEWLINE, ')', ':', ',']
+   38 sum: sum • '+' product
+   39    | sum • '-' product
+
+    '+'  shift, and go to state 55
+    '-'  shift, and go to state 56
+
+    $default  reduce using rule 36 (comparison)
+
+
+State 75
+
+   33 comparison: sum '<' sum •  [AND, OR, NEWLINE, ')', ':', ',']
+   38 sum: sum • '+' product
+   39    | sum • '-' product
+
+    '+'  shift, and go to state 55
+    '-'  shift, and go to state 56
+
+    $default  reduce using rule 33 (comparison)
+
+
+State 76
+
+   34 comparison: sum '>' sum •  [AND, OR, NEWLINE, ')', ':', ',']
+   38 sum: sum • '+' product
+   39    | sum • '-' product
+
+    '+'  shift, and go to state 55
+    '-'  shift, and go to state 56
+
+    $default  reduce using rule 34 (comparison)
+
+
+State 77
+
+   38 sum: sum '+' product •  [AND, OR, NEWLINE, EQ, NE, LE, GE, ')', ':', ',', '<', '>', '+', '-']
+   41 product: product • '*' unary
+   42        | product • '/' unary
+   43        | product • FLOORDIV unary
+   44        | product • '%' unary
+
+    FLOORDIV  shift, and go to state 57
+    '*'       shift, and go to state 58
+    '/'       shift, and go to state 59
+    '%'       shift, and go to state 60
+
+    $default  reduce using rule 38 (sum)
+
+
+State 78
+
+   39 sum: sum '-' product •  [AND, OR, NEWLINE, EQ, NE, LE, GE, ')', ':', ',', '<', '>', '+', '-']
+   41 product: product • '*' unary
+   42        | product • '/' unary
+   43        | product • FLOORDIV unary
+   44        | product • '%' unary
+
+    FLOORDIV  shift, and go to state 57
+    '*'       shift, and go to state 58
+    '/'       shift, and go to state 59
+    '%'       shift, and go to state 60
+
+    $default  reduce using rule 39 (sum)
+
+
+State 79
+
+   43 product: product FLOORDIV unary •
+
+    $default  reduce using rule 43 (product)
+
+
+State 80
+
+   41 product: product '*' unary •
+
+    $default  reduce using rule 41 (product)
+
+
+State 81
+
+   42 product: product '/' unary •
+
+    $default  reduce using rule 42 (product)
+
+
+State 82
+
+   44 product: product '%' unary •
+
+    $default  reduce using rule 44 (product)
+
+
+State 83
+
+   13 compound: WHILE expr ':' suite •
+
+    $default  reduce using rule 13 (compound)
+
+
+State 84
+
+   14 compound: FOR ID IN RANGE • '(' arguments ')' ':' suite
+
+    '('  shift, and go to state 91
+
+
+State 85
+
+    8 simple: PRINT '(' optional_args ')' •
+
+    $default  reduce using rule 8 (simple)
+
+
+State 86
+
+   22 arguments: arguments ',' • expr
+   23 expr: • disjunction
+   24 disjunction: • conjunction
+   25            | • disjunction OR conjunction
+   26 conjunction: • inversion
+   27            | • conjunction AND inversion
+   28 inversion: • comparison
+   29          | • NOT inversion
+   30 comparison: • sum
+   31           | • sum EQ sum
+   32           | • sum NE sum
+   33           | • sum '<' sum
+   34           | • sum '>' sum
+   35           | • sum LE sum
+   36           | • sum GE sum
+   37 sum: • product
+   38    | • sum '+' product
+   39    | • sum '-' product
+   40 product: • unary
+   41        | • product '*' unary
+   42        | • product '/' unary
+   43        | • product FLOORDIV unary
+   44        | • product '%' unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    NOT      shift, and go to state 24
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    expr         go to state 92
+    disjunction  go to state 29
+    conjunction  go to state 30
+    inversion    go to state 31
+    comparison   go to state 32
+    sum          go to state 33
+    product      go to state 34
+    unary        go to state 35
+    atom         go to state 36
+
+
+State 87
+
+    2 statements: ε •
+    3           | • statements stmt
+    4           | • statements error NEWLINE
+   18 suite: NEWLINE INDENT • statements DEDENT
+
+    $default  reduce using rule 2 (statements)
+
+    statements  go to state 93
+
+
+State 88
+
+   17 tail: ELIF • expr ':' suite tail
+   23 expr: • disjunction
+   24 disjunction: • conjunction
+   25            | • disjunction OR conjunction
+   26 conjunction: • inversion
+   27            | • conjunction AND inversion
+   28 inversion: • comparison
+   29          | • NOT inversion
+   30 comparison: • sum
+   31           | • sum EQ sum
+   32           | • sum NE sum
+   33           | • sum '<' sum
+   34           | • sum '>' sum
+   35           | • sum LE sum
+   36           | • sum GE sum
+   37 sum: • product
+   38    | • sum '+' product
+   39    | • sum '-' product
+   40 product: • unary
+   41        | • product '*' unary
+   42        | • product '/' unary
+   43        | • product FLOORDIV unary
+   44        | • product '%' unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    NOT      shift, and go to state 24
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    expr         go to state 94
+    disjunction  go to state 29
+    conjunction  go to state 30
+    inversion    go to state 31
+    comparison   go to state 32
+    sum          go to state 33
+    product      go to state 34
+    unary        go to state 35
+    atom         go to state 36
+
+
+State 89
+
+   16 tail: ELSE • ':' suite
+
+    ':'  shift, and go to state 95
+
+
+State 90
+
+   12 compound: IF expr ':' suite tail •
+
+    $default  reduce using rule 12 (compound)
+
+
+State 91
+
+   14 compound: FOR ID IN RANGE '(' • arguments ')' ':' suite
+   21 arguments: • expr
+   22          | • arguments ',' expr
+   23 expr: • disjunction
+   24 disjunction: • conjunction
+   25            | • disjunction OR conjunction
+   26 conjunction: • inversion
+   27            | • conjunction AND inversion
+   28 inversion: • comparison
+   29          | • NOT inversion
+   30 comparison: • sum
+   31           | • sum EQ sum
+   32           | • sum NE sum
+   33           | • sum '<' sum
+   34           | • sum '>' sum
+   35           | • sum LE sum
+   36           | • sum GE sum
+   37 sum: • product
+   38    | • sum '+' product
+   39    | • sum '-' product
+   40 product: • unary
+   41        | • product '*' unary
+   42        | • product '/' unary
+   43        | • product FLOORDIV unary
+   44        | • product '%' unary
+   45 unary: • atom
+   46      | • '+' unary
+   47      | • '-' unary
+   48 atom: • INTEGER
+   49     | • REAL
+   50     | • STRING
+   51     | • TRUE
+   52     | • FALSE
+   53     | • ID
+   54     | • '(' expr ')'
+
+    ID       shift, and go to state 18
+    INTEGER  shift, and go to state 19
+    REAL     shift, and go to state 20
+    STRING   shift, and go to state 21
+    TRUE     shift, and go to state 22
+    FALSE    shift, and go to state 23
+    NOT      shift, and go to state 24
+    '('      shift, and go to state 25
+    '+'      shift, and go to state 26
+    '-'      shift, and go to state 27
+
+    arguments    go to state 96
+    expr         go to state 65
+    disjunction  go to state 29
+    conjunction  go to state 30
+    inversion    go to state 31
+    comparison   go to state 32
+    sum          go to state 33
+    product      go to state 34
+    unary        go to state 35
+    atom         go to state 36
+
+
+State 92
+
+   22 arguments: arguments ',' expr •
+
+    $default  reduce using rule 22 (arguments)
+
+
+State 93
+
+    3 statements: statements • stmt
+    4           | statements • error NEWLINE
+    5 stmt: • simple NEWLINE
+    6     | • compound
+    7 simple: • ID '=' expr
+    8       | • PRINT '(' optional_args ')'
+    9       | • BREAK
+   10       | • CONTINUE
+   11       | • PASS
+   12 compound: • IF expr ':' suite tail
+   13         | • WHILE expr ':' suite
+   14         | • FOR ID IN RANGE '(' arguments ')' ':' suite
+   18 suite: NEWLINE INDENT statements • DEDENT
+
+    error     shift, and go to state 4
+    ID        shift, and go to state 5
+    IF        shift, and go to state 6
+    WHILE     shift, and go to state 7
+    FOR       shift, and go to state 8
+    PRINT     shift, and go to state 9
+    BREAK     shift, and go to state 10
+    CONTINUE  shift, and go to state 11
+    PASS      shift, and go to state 12
+    DEDENT    shift, and go to state 97
+
+    stmt      go to state 13
+    simple    go to state 14
+    compound  go to state 15
+
+
+State 94
+
+   17 tail: ELIF expr • ':' suite tail
+
+    ':'  shift, and go to state 98
+
+
+State 95
+
+   16 tail: ELSE ':' • suite
+   18 suite: • NEWLINE INDENT statements DEDENT
+
+    NEWLINE  shift, and go to state 67
+
+    suite  go to state 99
+
+
+State 96
+
+   14 compound: FOR ID IN RANGE '(' arguments • ')' ':' suite
+   22 arguments: arguments • ',' expr
+
+    ')'  shift, and go to state 100
+    ','  shift, and go to state 86
+
+
+State 97
+
+   18 suite: NEWLINE INDENT statements DEDENT •
+
+    $default  reduce using rule 18 (suite)
+
+
+State 98
+
+   17 tail: ELIF expr ':' • suite tail
+   18 suite: • NEWLINE INDENT statements DEDENT
+
+    NEWLINE  shift, and go to state 67
+
+    suite  go to state 101
+
+
+State 99
+
+   16 tail: ELSE ':' suite •
+
+    $default  reduce using rule 16 (tail)
+
+
+State 100
+
+   14 compound: FOR ID IN RANGE '(' arguments ')' • ':' suite
+
+    ':'  shift, and go to state 102
+
+
+State 101
+
+   15 tail: ε •  [$end, error, ID, IF, WHILE, FOR, PRINT, BREAK, CONTINUE, PASS, DEDENT]
+   16     | • ELSE ':' suite
+   17     | • ELIF expr ':' suite tail
+   17     | ELIF expr ':' suite • tail
+
+    ELIF  shift, and go to state 88
+    ELSE  shift, and go to state 89
+
+    $default  reduce using rule 15 (tail)
+
+    tail  go to state 103
+
+
+State 102
+
+   14 compound: FOR ID IN RANGE '(' arguments ')' ':' • suite
+   18 suite: • NEWLINE INDENT statements DEDENT
+
+    NEWLINE  shift, and go to state 67
+
+    suite  go to state 104
+
+
+State 103
+
+   17 tail: ELIF expr ':' suite tail •
+
+    $default  reduce using rule 17 (tail)
+
+
+State 104
+
+   14 compound: FOR ID IN RANGE '(' arguments ')' ':' suite •
+
+    $default  reduce using rule 14 (compound)

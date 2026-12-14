@@ -1,0 +1,6 @@
+examples/error_syntax.txt:1:5: syntax error: unexpected '*'
+x = * 4
+    ^
+examples/error_syntax.txt:2:11: syntax error: unexpected ')'
+print(1 + )
+          ^

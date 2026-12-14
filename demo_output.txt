@@ -1,0 +1,8 @@
+Sum of squares: 91
+Result is greater than 50
+3
+2
+1
+Division: 3.5
+Negative operands: -3 2
+Check: True

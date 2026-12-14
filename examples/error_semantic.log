@@ -1,0 +1,9 @@
+examples/error_semantic.txt:2:1: semantic error: variable type cannot change: x
+x = "hello"
+^
+examples/error_semantic.txt:3:7: semantic error: variable may be unassigned: missing
+print(missing)
+      ^
+examples/error_semantic.txt:4:1: semantic error: break/continue outside a loop
+break
+^
